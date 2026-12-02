@@ -45,6 +45,7 @@ Each provider is the matching [TJ-Plugins](https://github.com/Skywave22/TJ-Plugi
 | **Bingr** | Movies, TV and anime from bingr.one: Prism multi-audio (Hindi, Telugu, Tamil, English, French…) up to 1080p, Edge, Nimbus, Citadel dubs, subtitles in up to 20 languages | ✅ | ✅ |
 | **Nxsha** | The site's own rows and search, with its multi-server links (Nitro, Citadel, Prism, HubCloud, 4K-Hub, mahalala, CastVid…) in every audio track | ✅ | ✅ |
 | **Zenix** | The site player's Orion links in every audio track offered — Original, Hindi, Tamil, Telugu, French, Spanish… up to 1080p | ✅ | ✅ |
+| **Play4u** | Multi-audio movies & series (Hindi, English, Tamil, Telugu, Malayalam, Kannada…) with English subtitles in the playlist, up to 1080p | ✅ | ✅ |
 | **RiveStream** | Citadel, Prvibd, River, Kutti and HindiSk servers plus MhPly / AwsPly / VidPi / HDHub: Hindi, English, Tamil, Telugu, Urdu | ✅ | ✅ |
 | **Vidbox** | Nxsha multi-language servers, TMDB-matched 1:1: Hindi first, then English, Tamil, Telugu, Urdu | ✅ | ✅ |
 | **HiStream** | HiStream player servers: Hindi first, Bollywood, Hindi series and platform originals | ✅ | ✅ |

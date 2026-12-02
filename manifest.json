@@ -1,6 +1,6 @@
 {
   "name": "TJ-Plugins",
-  "version": "1.0.74",
+  "version": "1.0.76",
   "description": "TJ-Plugins providers for Nuvio — Hindi, dubbed, Bollywood and world movies & series.",
   "author": "TJ-Plugins",
   "scrapers": [
@@ -386,6 +386,31 @@
         "hi",
         "en",
         "ja"
+      ]
+    },
+    {
+      "id": "play4u",
+      "name": "Play4u",
+      "description": "Play4u (play4u.org): movies and series in every audio language the title carries (Hindi, English, Tamil, Telugu, Malayalam, Kannada…), with English subtitles inside the playlist, up to 1080p",
+      "version": "1.0.0",
+      "author": "TJ-Plugins",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/play4u.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=play4u.org&sz=128",
+      "contentLanguage": [
+        "hi",
+        "en",
+        "ta",
+        "te",
+        "ml",
+        "kn"
       ]
     },
     {
