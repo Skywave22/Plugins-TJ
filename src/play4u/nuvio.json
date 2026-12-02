@@ -1,7 +1,7 @@
 {
   "name": "Play4u",
   "description": "Play4u (play4u.org): movies and series in every audio language the title carries (Hindi, English, Tamil, Telugu, Malayalam, Kannada…), with English subtitles inside the playlist, up to 1080p",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "supportedTypes": [
     "movie",
     "tv"
