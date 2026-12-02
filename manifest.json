@@ -1,6 +1,6 @@
 {
   "name": "TJ-Plugins",
-  "version": "1.0.76",
+  "version": "1.0.78",
   "description": "TJ-Plugins providers for Nuvio — Hindi, dubbed, Bollywood and world movies & series.",
   "author": "TJ-Plugins",
   "scrapers": [
@@ -326,7 +326,7 @@
       "id": "net77",
       "name": "Net77",
       "description": "Net77 (net77.cc, the original NetMirror): Netflix, Prime Video and JioHotstar titles in every audio language they have (Hindi, English, Tamil, Telugu, Korean, Japanese...), 1080p HLS with English subtitles.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "TJ-Plugins",
       "supportedTypes": [
         "movie",
@@ -417,7 +417,7 @@
       "id": "rareanimes",
       "name": "RareAnimes",
       "description": "RareAnimes / Rare Toons India (rareanimes.mov): Hindi, Tamil, Telugu and Malayalam dubbed anime, cartoons and animated movies. Every audio language of an episode is listed, played as direct HD files from the site's StreamBeta servers; every link is checked.",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "author": "TJ-Plugins",
       "supportedTypes": [
         "movie",
