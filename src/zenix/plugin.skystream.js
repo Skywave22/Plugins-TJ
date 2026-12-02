@@ -87,7 +87,7 @@
         if (/error code: 1010|refuses non-browser/i.test(e)) return 'the site refuses every app and non-browser client (Cloudflare error 1010)';
         if (/cloudflare/i.test(e) && /not allowed to embed/i.test(e)) return 'the site only allows its own website to play this';
         if (/cloudflare/i.test(e)) return 'the site\'s Cloudflare protection blocks your network or country';
-        if (/host lookup|ENOTFOUND|getaddrinfo|No address|EAI_|name resolution/i.test(e)) return 'DNS blocked';
+        if (/host lookup|ENOTFOUND|getaddrinfo|No address|EAI_|name resolution/i.test(e)) return 'host does not resolve any more' + (host ? ' (' + host + ')' : '') + ' - the site retired that domain';
         if (/refused|ECONNREFUSED/i.test(e)) return 'connection refused';
         if (/timed? ?out|timeout|ETIMEDOUT/i.test(e)) return 'timed out';
         if (/reset|ECONNRESET|closed|terminated|EOF|handshake|TLS|SSL|certificate|EPIPE|aborted/i.test(e)) return 'connection cut';
@@ -280,7 +280,7 @@
         return __ngRequest('POST', url, headers, body).then(function (r) { if (typeof cb === 'function') cb(r); return r; });
     };
     // strong = the network itself refused the site (typical block); weak = only timeouts (may just be a slow/down site)
-    function __ngStrong(why) { return why !== 'timed out' && why !== 'connection failed'; }
+    function __ngStrong(why) { return why !== 'timed out' && why !== 'connection failed' && !/verify you are human/i.test(why); }
     function __ngExplain(name, res, t0) {
         if (!res || res.success !== false) return res;
         var recent = __NG.fails.filter(function (f) { return f.t >= t0 && !__ngIsRelayHost(f.host); });

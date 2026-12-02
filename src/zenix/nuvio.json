@@ -1,7 +1,7 @@
 {
   "name": "Zenix",
   "description": "Zenix (zenix.website): its own home rows and search, playing the site player's Orion links in every audio track offered (Original, Hindi, Tamil, Telugu, French, Spanish…) up to 1080p",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "supportedTypes": [
     "movie",
     "tv"

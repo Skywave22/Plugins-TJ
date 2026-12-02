@@ -74,7 +74,7 @@
         e = String(e || '');
         var host = (String(e || '').match(/\bat ([a-z0-9.-]+\.[a-z]{2,})/i) || [])[1] || '';
         if (/cloudflare/i.test(e)) return 'Cloudflare "verify you are human" wall' + (host ? ' at ' + host : '') + ' (it refuses every app client, not just your network)';
-        if (/host lookup|ENOTFOUND|getaddrinfo|No address|EAI_|name resolution/i.test(e)) return 'DNS blocked';
+        if (/host lookup|ENOTFOUND|getaddrinfo|No address|EAI_|name resolution/i.test(e)) return 'host does not resolve any more' + (host ? ' (' + host + ')' : '') + ' - the site retired that domain';
         if (/refused|ECONNREFUSED/i.test(e)) return 'connection refused';
         if (/timed? ?out|timeout|ETIMEDOUT/i.test(e)) return 'timed out';
         if (/reset|ECONNRESET|closed|terminated|EOF|handshake|TLS|SSL|certificate|EPIPE|aborted/i.test(e)) return 'connection cut';
@@ -267,7 +267,7 @@
         return __ngRequest('POST', url, headers, body).then(function (r) { if (typeof cb === 'function') cb(r); return r; });
     };
     // strong = the network itself refused the site (typical block); weak = only timeouts (may just be a slow/down site)
-    function __ngStrong(why) { return why !== 'timed out' && why !== 'connection failed'; }
+    function __ngStrong(why) { return why !== 'timed out' && why !== 'connection failed' && !/verify you are human/i.test(why); }
     function __ngExplain(name, res, t0) {
         if (!res || res.success !== false) return res;
         var recent = __NG.fails.filter(function (f) { return f.t >= t0 && !__ngIsRelayHost(f.host); });
@@ -1094,6 +1094,11 @@
                 nxshaSources(p).catch(() => []),
                 vidrockSources(vrPath).catch(() => []),
                 (async () => {
+                    // Dec 2026: api.vidlove.cc and its whole domain family are gone (NXDOMAIN).
+                    // Skip it entirely instead of spending 20 s per variant on DNS failures;
+                    // the NxSha and VidRock paths below carry the title.
+                    const probe = await withTimeout(http_get(VLA + "/ping", { "User-Agent": UA }), 6000).catch(() => null);
+                    if (!probe || Number(probe.status || 0) === 0) return [];
                     const out = [];
                     for (const v of vlVariants) {
                         let s = null;
