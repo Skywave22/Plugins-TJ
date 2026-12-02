@@ -1,6 +1,6 @@
 {
   "name": "TJ-Plugins",
-  "version": "1.0.79",
+  "version": "1.0.81",
   "description": "TJ-Plugins providers for Nuvio — Hindi, dubbed, Bollywood and world movies & series.",
   "author": "TJ-Plugins",
   "scrapers": [
@@ -261,7 +261,7 @@
       "id": "kdmaza",
       "name": "KDMaza",
       "description": "KDMaza (kdramasmaza.net): Korean, Chinese and Turkish dramas, Korean movies and anime in Hindi/Urdu, from HubCloud and GDFlix; every link is checked.",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": "TJ-Plugins",
       "supportedTypes": [
         "tv"
@@ -283,7 +283,7 @@
       "id": "kmmovies",
       "name": "KMMovies",
       "description": "KMMovies (kmmovies.beer, new home of Khatrimaza): Bollywood, Hollywood, South, Hindi dubbed and dual-audio movies. Direct KMCLOUD files (R2 and Google Drive) up to 1080p, checked before they are shown.",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": "TJ-Plugins",
       "supportedTypes": [
         "movie"
