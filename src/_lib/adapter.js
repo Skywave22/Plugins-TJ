@@ -41,7 +41,7 @@ function pickMatches(list, info) {
   [info.t].concat(info.alts || []).forEach(function (t) { (String(t || "").match(/\b(?:19|20)\d{2}\b/g) || []).forEach(function (n) { if (nameYears.indexOf(n) < 0) nameYears.push(n); }); });
   if (nameYears.length && !/\b(?:19|20)\d{2}\b/.test(String(info.t || ""))) nameYears = [];   // only when the main title has it
   if (nameYears.length && info.y) wants.push(loose(parseTitle(info.t + " (" + info.y + ")").norm));   // "blade runner 2049"
-  var out = [];
+  var out = [], fallback = [];
   (list || []).slice(0, 30).forEach(function (it, pos) {
     if (!it || !it.title || !it.url) return;
     var p = parseTitle(it.title);
@@ -65,12 +65,27 @@ function pickMatches(list, info) {
     } else {
       var S = info.S || 1;
       if (sh && sh !== S && !(sh === 1 && S === 1)) return;
-      if (!sh && info.y && y && Math.abs(info.y - y) > 1 && S === 1) return;
+      // A show that is still running, or a card that only credits its latest season
+      // ("Breaking Bad (2012)" on Play4u, TMDB 2008), legitimately differs from TMDB's
+      // first-air year. When the title matches word for word, don't throw the hit away
+      // over a year - only titles that merely look alike need the year to disambiguate.
+      if (!sh && info.y && y && Math.abs(info.y - y) > 1 && S === 1) {
+        // Last-resort list only: used when nothing strict matched (see below).
+        // series only: cards for a still-running show credit its latest season ("Breaking Bad
+        // (2012)"), while for movies a year gap usually means a remake with the same name.
+        if (info.k === 's' && loose(p.norm) === loose(wants[0] || '')) fallback.push({ url: it.url, sh: sh, score: 0, title: String(it.title) });
+        return;
+      }
     }
     var score = (exactId ? 10 : 0) + (sh && sh === (info.S || 0) ? 4 : 0) + (y && info.y && Math.abs(y - info.y) <= 1 ? 2 : 0) + (it.posterUrl ? 1 : 0) - pos * 0.01;
     out.push({ url: it.url, sh: sh, score: score, title: String(it.title) });
   });
-  return out.sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+  out.sort(function (a, b) { return b.score - a.score; });
+  // A running show or a card crediting its latest season ("Breaking Bad (2012)" on Play4u,
+  // TMDB says 2008) fails the year check above even though the title is word for word right.
+  // Only when the strict pass found nothing, accept exact-title hits despite the year gap.
+  if (!out.length) out = fallback;   // silent: only used when strict matching found nothing
+  return out.slice(0, 3);
 }
 
 function episodeFrom(item, candSh, info) {

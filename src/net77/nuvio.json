@@ -1,7 +1,7 @@
 {
   "name": "Net77",
   "description": "Net77 (net77.cc, the original NetMirror): Netflix, Prime Video and JioHotstar titles in every audio language they have (Hindi, English, Tamil, Telugu, Korean, Japanese...), 1080p HLS with English subtitles.",
-  "version": "1.0.5",
+  "version": "1.0.10",
   "supportedTypes": [
     "movie",
     "tv"
